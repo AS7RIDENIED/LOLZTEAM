@@ -3,7 +3,7 @@
   "info": {
     "title": "Lolzteam Public API: Forum",
     "description": "## [Market API](https://lzt-market.readme.io)\r\n\r\n## [Telegram chat](https://t.me/lztmarket_api)\r\n\r\n## Free API Client packages\r\n\r\n| Language             | GitHub                                                                                                       | Documentation                                                                                                               |\r\n| -------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |\r\n| Python (AS7RIDENIED) | <Anchor target=\"_blank\" href=\"https://github.com/AS7RIDENIED/LOLZTEAM\">AS7RIDENIED/LOLZTEAM</Anchor>         | <Anchor target=\"_blank\" href=\"https://github.com/AS7RIDENIED/LOLZTEAM/blob/main/Documentation/Market.md\">Market.md</Anchor> |\r\n| Python (medovi40k)   | <Anchor target=\"_blank\" href=\"https://github.com/medovi40k/lolzteam-py\">medovi40k/lolzteam-py</Anchor>       | <Anchor target=\"_blank\" href=\"https://github.com/medovi40k/lolzteam-py/blob/master/README.md\">README.md</Anchor>            |\r\n| TypeScript           | <Anchor target=\"_blank\" href=\"https://github.com/liwidale/lolzteam-api-ts\">liwidale/lolzteam-api-ts</Anchor> | <Anchor target=\"_blank\" href=\"https://github.com/liwidale/lolzteam-api-ts/blob/master/README.md\">README.md</Anchor>         |\r\n| PHP                  | <Anchor target=\"_blank\" href=\"https://github.com/kyo-lzt/lolzteam-php\">kyo-lzt/lolzteam-php</Anchor>         | <Anchor target=\"_blank\" href=\"https://github.com/kyo-lzt/lolzteam-php/blob/master/README.md\">README.md</Anchor>             |\r\n| Go (fantolla123)     | <Anchor target=\"_blank\" href=\"https://github.com/fantolla123/lzt-api-go\">fantolla123/lzt-api-go</Anchor>     | —                                                                                                                           |\r\n| Rust                 | <Anchor target=\"_blank\" href=\"https://github.com/Mlinec/lolzteam-api-rs\">Mlinec/lolzteam-api-rs</Anchor>     | <Anchor target=\"_blank\" href=\"https://github.com/Mlinec/lolzteam-api-rs/blob/master/README.md\">README.md</Anchor>           |\r\n| Java                 | <Anchor target=\"_blank\" href=\"https://github.com/Mlinec/lolzteam-api-java\">Mlinec/lolzteam-api-java</Anchor> | <Anchor target=\"_blank\" href=\"https://github.com/Mlinec/lolzteam-api-java/blob/master/README.md\">README.md</Anchor>         |\r\n| Dart                 | <Anchor target=\"_blank\" href=\"https://github.com/recate-rat237/lzt-dart\">recate-rat237/lzt-dart</Anchor>     | —                                                                                                                           |\r\n| C#                   | <Anchor target=\"_blank\" href=\"https://github.com/dexsper/Lolzteam.Api\">dexsper/Lolzteam.Api</Anchor>         | <Anchor target=\"_blank\" href=\"https://github.com/dexsper/Lolzteam.Api/blob/master/README.md\">README.md</Anchor>             |\r\n\r\n## API Rate Limits\r\n\r\nThe API enforces rate limits to protect the service. Every response includes headers that tell you your current limit status, and exceeding any limit returns a `429 Too Many Requests` error.\r\n\r\n### Base Limits\r\n\r\n**Base limits** apply to all requests unless an endpoint has its own counter:\r\n\r\n- **GET** – 300r/60s\r\n- **non-GET** – 30r/60s\r\n\r\n### Endpoints With Independent Limits\r\n\r\nThese endpoints have their own counters and are **not** counted toward the base limits:\r\n\r\n| Endpoint(s)                                          | Limit  | Bucket name |\r\n| ---------------------------------------------------- | :----- | ----------- |\r\n| [/batch](https://lolzteam.readme.io/reference/batch) | 20/min | `batch`     |\r\n\r\n**Note on&#x20;**`/batch`**:** each nested request still counts against its own endpoint's limit independently. For example, batching 10 calls to `GET /threads` consumes 10 from the `GET` limit **and** 1 from the `/batch` limit.\r\n\r\nExceeding any limit returns a `429` error.\r\n\r\n### Get Current Rate Limit Info\r\n\r\nEach response carries rate-limit metadata in its headers and response body:\r\n\r\n| Header                  | Example      | Meaning                                                              |\r\n| ----------------------- | ------------ | -------------------------------------------------------------------- |\r\n| `X-RateLimit-Limit`     | `300`        | Maximum number of requests allowed in the current window.            |\r\n| `X-RateLimit-Remaining` | `300`        | Amount of requests still available in the current rate-limit window. |\r\n| `X-RateLimit-Reset`     | `1234567890` | When the limit resets, as a **Unix timestamp**.                      |\r\n\r\n```\r\n{\r\n    \"system_info\": {\r\n        \"rate_limit\": {\r\n            \"limit\": 300,\r\n            \"remaining\": 300,\r\n            \"reset\": 1234567890,\r\n            \"bucket\": \"bucket_name\"\r\n        },\r\n        \"visitor_id\": 1234567890,\r\n        \"time\": 1234567890,\r\n        \"log_id\": 1234567890\r\n    }\r\n}\r\n```\r\n\r\n## Token configuration\r\n\r\nYou must pass the token in the request headers\r\n\r\n- Header: \"**Authorization**: **Bearer _token_**\"\r\n\r\n## Discoverability\r\n\r\nSystem information and availability can be determined by sending a GET request to **/** (index route). A list of resources will be returned. If the request is authenticated, the revisions of API system and installed modules will also made available for further inspection.\r\n\r\n## Status codes\r\n\r\n| Code | Name                  | Description                                                                                             |\r\n| ---- | --------------------- | ------------------------------------------------------------------------------------------------------- |\r\n| 200  | OK                    | The request was successfully completed.                                                                 |\r\n| 400  | Bad Request           | The request is invalid due to client error.                                                             |\r\n| 401  | Unauthorized          | [Authentication is required.](/reference/information#/token-configuration)                              |\r\n| 403  | Forbidden             | You do not have permission to view this page or perform this action.                                    |\r\n| 429  | Too Many Requests     | [Too many requests in a short period.](/reference/information#/rate-limit)                              |\r\n| 500  | Internal Server Error | An internal server error occurred, try again later or report it [here](https://lolz.live/forums/bugs/). |\r\n| 502  | Bad Gateway           | The gateway encountered an error while processing the request, try again later.                         |\r\n| 503  | Service Unavailable   | The server is temporarily unavailable, try again later.                                                 |\r\n| 504  | Gateway Timeout       | The gateway timed out waiting for a response, try again later.                                          |\r\n\r\n## SSL Verification Errors\r\n\r\nIf you encounter an SSL verification error, disable SSL/TLS certificate verification in your http client.\r\n\r\n## Common Parameters\r\n\r\n### i18n\r\n\r\nAll API requests accept **locale** parameter to switch user facing messages to specified language. The value must be a valid language code (ISO 639-1) with optional inclusion of a valid country code (ISO 3166-1 alpha 2) separated by a hyphen (\"-\"). If no complete match can be found, a language with the same language code (even with different country code) will be used. In the worst case that there are no installed languages of requested language code, the default language will be used.\r\n\r\n### Fields filtering\r\n\r\nFor API method with resource data like a forum or a thread, the data can be filtered to get interested fields only. The general format is \"key.sub_key.deep_key\" if you want to include/exclude a specific field. The including rules take precedence over excluding ones.\r\n\r\n- **fields_include**: comma-separated list of fields of a resource. For additional fields, it is possible to use wildcard (\\*\\*\\*\\*\\*) to include all default fields before specifying additional ones.\r\n- **fields_exclude**: comma-separated list of fields of a resource to exclude in the response. It is possible to use wildcard as a prefix (e.g. \"\\*.key\") to exclude the field everywhere.\r\n\r\n### Resource ordering\r\n\r\nFor API method with list of resources, the resources can be ordered differently with the parameter **order**. List of supported orders will be specified for each method. The default order will always be **natural**. Most of the time, the natural order is the order of which each resource is added to the system (resource ID for example).\r\n\r\n### Encryption\r\n\r\nFor sensitive information like password, encryption can be used to increase data security. For all encryption with key support, the **client_secret** will be used as the key.\r\n\r\nList of supported encryptions:\r\n\r\n- **aes128**: AES 128-bit encryption (mode: ECB, padding: PKCS#7). Because of algorithm limitation, the binary md5 hash of key will be used instead of the key itself.\r\n\r\n### Headers\r\n\r\n- **Api-Bb-Code-Chr: !youtube**: Replace multimedia tags (except youtube) in bbcode html with **tools/chr** link.\r\n- **Api-Username-Inline-Style**: Return rich username for **username** fields.\r\n\r\n### Content-Type\r\n\r\nAPI always returns the response as application/json (With few exceptions). You should send requests to API with application/json or application/x-www-form-urlencoded content type.\r\n\r\n## OpenAPI JSON\r\n\r\nYou can import the API into Postman using [this](https://raw.githubusercontent.com/AS7RIDENIED/LOLZTEAM/refs/heads/main/Official%20Documentation/forum.json) file.",
-    "version": "1.1.46c"
+    "version": "1.1.47"
   },
   "servers": [
     {
@@ -329,7 +329,9 @@
                 "type": "string"
               },
               "examples": [
-                "public:prefix"
+                [
+                  "public:prefix"
+                ]
               ]
             }
           }
@@ -4319,14 +4321,14 @@
         ]
       }
     },
-    "/posts/{post_id}/likes": {
+    "/posts/{post_id}/reactions": {
       "get": {
         "tags": [
           "Posts"
         ],
-        "summary": "Get Post Likes",
-        "description": "List of users who liked a post.\n\nRequired scopes:\n+ **read**",
-        "operationId": "Posts.Likes",
+        "summary": "Get Post Reactions",
+        "description": "List of users who reacted to post.\n\nRequired scopes:\n+ **read**",
+        "operationId": "Posts.Reactions",
         "parameters": [
           {
             "name": "post_id",
@@ -4425,14 +4427,16 @@
             ]
           }
         ]
-      },
+      }
+    },
+    "/posts/{post_id}/react": {
       "post": {
         "tags": [
           "Posts"
         ],
-        "summary": "Like Post",
-        "description": "Like a post.\n\nRequired scopes:\n+ **post**",
-        "operationId": "Posts.Like",
+        "summary": "React to Post",
+        "description": "React to post.\n\nRequired scopes:\n+ **post**",
+        "operationId": "Posts.React",
         "parameters": [
           {
             "name": "post_id",
@@ -4446,55 +4450,30 @@
               "type": "integer",
               "description": "Id of post."
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/SaveChanges"
           },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/NoPermission"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        },
-        "security": [
           {
-            "HTTPBearer": [
-              "post"
-            ]
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "Posts"
-        ],
-        "summary": "Unlike Post",
-        "description": "Unlike a post.\n\nRequired scopes:\n+ **post**",
-        "operationId": "Posts.Unlike",
-        "parameters": [
-          {
-            "name": "post_id",
-            "in": "path",
-            "description": "Id of post.",
+            "name": "reaction_id",
+            "in": "query",
+            "description": "Reaction ID.",
             "required": true,
-            "style": "simple",
-            "explode": false,
+            "style": "form",
+            "explode": true,
             "schema": {
-              "title": "post_id",
               "type": "integer",
-              "description": "Id of post."
+              "description": "Reaction ID."
             }
           }
         ],
         "responses": {
           "200": {
-            "$ref": "#/components/responses/SaveChanges"
+            "description": "Successful Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resp_React"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -4759,181 +4738,22 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
+                  "required": [
+                    "comments",
+                    "system_info"
+                  ],
                   "properties": {
-                    "comment": {
-                      "title": "Comment",
-                      "type": "object",
-                      "properties": {
-                        "post_comment_id": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "post_id": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "thread_id": {
-                          "title": "Thread",
-                          "type": "integer"
-                        },
-                        "poster_user_id": {
-                          "title": "Poster",
-                          "type": "integer"
-                        },
-                        "poster_username": {
-                          "title": "Poster",
-                          "type": "string"
-                        },
-                        "poster_username_html": {
-                          "title": "Poster",
-                          "type": "string"
-                        },
-                        "post_comment_body": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_body_html": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_body_plain_text": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_like_count": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "user_is_ignored": {
-                          "title": "User",
-                          "type": "boolean"
-                        },
-                        "post_comment_is_published": {
-                          "title": "Post",
-                          "type": "boolean"
-                        },
-                        "post_comment_is_deleted": {
-                          "title": "Post",
-                          "type": "boolean"
-                        },
-                        "post_comment_update_date": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "links": {
-                          "title": "Links",
-                          "type": "object",
-                          "properties": {
-                            "permalink": {
-                              "title": "Permalink",
-                              "type": "string"
-                            },
-                            "detail": {
-                              "title": "Detail",
-                              "type": "string"
-                            },
-                            "post": {
-                              "title": "Post",
-                              "type": "string"
-                            },
-                            "thread": {
-                              "title": "Thread",
-                              "type": "string"
-                            },
-                            "poster": {
-                              "title": "Poster",
-                              "type": "string"
-                            },
-                            "likes": {
-                              "title": "Likes",
-                              "type": "string"
-                            },
-                            "report": {
-                              "title": "Report",
-                              "type": "string"
-                            },
-                            "poster_avatar": {
-                              "title": "Poster",
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "permalink",
-                            "detail",
-                            "post",
-                            "thread",
-                            "poster",
-                            "likes",
-                            "report",
-                            "poster_avatar"
-                          ]
-                        },
-                        "permissions": {
-                          "title": "Permissions",
-                          "type": "object",
-                          "properties": {
-                            "view": {
-                              "title": "View",
-                              "type": "boolean"
-                            },
-                            "edit": {
-                              "title": "Edit",
-                              "type": "boolean"
-                            },
-                            "delete": {
-                              "title": "Delete",
-                              "type": "boolean"
-                            },
-                            "reply": {
-                              "title": "Reply",
-                              "type": "boolean"
-                            },
-                            "like": {
-                              "title": "Like",
-                              "type": "boolean"
-                            },
-                            "report": {
-                              "title": "Report",
-                              "type": "boolean"
-                            }
-                          },
-                          "required": [
-                            "view",
-                            "edit",
-                            "delete",
-                            "reply",
-                            "like",
-                            "report"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "post_comment_id",
-                        "post_id",
-                        "thread_id",
-                        "poster_user_id",
-                        "poster_username",
-                        "poster_username_html",
-                        "post_comment_body",
-                        "post_comment_body_html",
-                        "post_comment_body_plain_text",
-                        "post_comment_like_count",
-                        "user_is_ignored",
-                        "post_comment_is_published",
-                        "post_comment_is_deleted",
-                        "post_comment_update_date",
-                        "links",
-                        "permissions"
-                      ]
+                    "comments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Resp_PostCommentModel"
+                      }
                     },
                     "system_info": {
                       "$ref": "#/components/schemas/Resp_SystemInfo"
                     }
-                  },
-                  "required": [
-                    "comment",
-                    "system_info"
-                  ]
+                  }
                 }
               }
             }
@@ -4997,175 +4817,15 @@
                 "schema": {
                   "type": "object",
                   "required": [
-                    "comment",
+                    "comments",
                     "system_info"
                   ],
                   "properties": {
-                    "comment": {
-                      "title": "Comment",
-                      "type": "object",
-                      "properties": {
-                        "post_comment_id": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "post_id": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "thread_id": {
-                          "title": "Thread",
-                          "type": "integer"
-                        },
-                        "poster_user_id": {
-                          "title": "Poster",
-                          "type": "integer"
-                        },
-                        "poster_username": {
-                          "title": "Poster",
-                          "type": "string"
-                        },
-                        "poster_username_html": {
-                          "title": "Poster",
-                          "type": "string"
-                        },
-                        "post_comment_body": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_body_html": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_body_plain_text": {
-                          "title": "Post",
-                          "type": "string"
-                        },
-                        "post_comment_like_count": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "user_is_ignored": {
-                          "title": "User",
-                          "type": "boolean"
-                        },
-                        "post_comment_is_published": {
-                          "title": "Post",
-                          "type": "boolean"
-                        },
-                        "post_comment_is_deleted": {
-                          "title": "Post",
-                          "type": "boolean"
-                        },
-                        "post_comment_update_date": {
-                          "title": "Post",
-                          "type": "integer"
-                        },
-                        "links": {
-                          "title": "Links",
-                          "type": "object",
-                          "properties": {
-                            "permalink": {
-                              "title": "Permalink",
-                              "type": "string"
-                            },
-                            "detail": {
-                              "title": "Detail",
-                              "type": "string"
-                            },
-                            "post": {
-                              "title": "Post",
-                              "type": "string"
-                            },
-                            "thread": {
-                              "title": "Thread",
-                              "type": "string"
-                            },
-                            "poster": {
-                              "title": "Poster",
-                              "type": "string"
-                            },
-                            "likes": {
-                              "title": "Likes",
-                              "type": "string"
-                            },
-                            "report": {
-                              "title": "Report",
-                              "type": "string"
-                            },
-                            "poster_avatar": {
-                              "title": "Poster",
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "permalink",
-                            "detail",
-                            "post",
-                            "thread",
-                            "poster",
-                            "likes",
-                            "report",
-                            "poster_avatar"
-                          ]
-                        },
-                        "permissions": {
-                          "title": "Permissions",
-                          "type": "object",
-                          "properties": {
-                            "view": {
-                              "title": "View",
-                              "type": "boolean"
-                            },
-                            "edit": {
-                              "title": "Edit",
-                              "type": "boolean"
-                            },
-                            "delete": {
-                              "title": "Delete",
-                              "type": "boolean"
-                            },
-                            "reply": {
-                              "title": "Reply",
-                              "type": "boolean"
-                            },
-                            "like": {
-                              "title": "Like",
-                              "type": "boolean"
-                            },
-                            "report": {
-                              "title": "Report",
-                              "type": "boolean"
-                            }
-                          },
-                          "required": [
-                            "view",
-                            "edit",
-                            "delete",
-                            "reply",
-                            "like",
-                            "report"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "post_comment_id",
-                        "post_id",
-                        "thread_id",
-                        "poster_user_id",
-                        "poster_username",
-                        "poster_username_html",
-                        "post_comment_body",
-                        "post_comment_body_html",
-                        "post_comment_body_plain_text",
-                        "post_comment_like_count",
-                        "user_is_ignored",
-                        "post_comment_is_published",
-                        "post_comment_is_deleted",
-                        "post_comment_update_date",
-                        "links",
-                        "permissions"
-                      ]
+                    "comments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Resp_PostCommentModel"
+                      }
                     },
                     "system_info": {
                       "$ref": "#/components/schemas/Resp_SystemInfo"
@@ -7628,14 +7288,14 @@
         ]
       }
     },
-    "/users/{user_id}/likes": {
+    "/users/{user_id}/reactions": {
       "get": {
         "tags": [
           "Users"
         ],
-        "summary": "Get User Likes",
-        "description": "Get information about user likes.\n\nRequired scopes:\n+ **read**",
-        "operationId": "Users.Likes",
+        "summary": "Get User Reactions",
+        "description": "Get user reactions.\n\nRequired scopes:\n+ **read**",
+        "operationId": "Users.Reactions",
         "parameters": [
           {
             "$ref": "#/components/parameters/user_id_path"
@@ -7650,26 +7310,9 @@
             }
           },
           {
-            "name": "like_type",
-            "in": "query",
-            "description": "Like type.",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "like",
-                "like2"
-              ],
-              "x-enumDescriptions": {
-                "like": "Sympathies",
-                "like2": "Likes"
-              }
-            }
-          },
-          {
             "name": "type",
             "in": "query",
-            "description": "Likes type.",
+            "description": "Reactions type.",
             "required": false,
             "schema": {
               "type": "string",
@@ -7708,7 +7351,7 @@
           {
             "name": "search_user_id",
             "in": "query",
-            "description": "Get only likes from specified user.",
+            "description": "Get only reactions from specified user.",
             "required": false,
             "schema": {
               "type": "integer"
@@ -7732,92 +7375,81 @@
                 "schema": {
                   "type": "object",
                   "required": [
-                    "page",
-                    "perPage",
-                    "contentType",
-                    "totalLikes",
-                    "likes",
+                    "reactions",
                     "system_info"
                   ],
                   "properties": {
-                    "page": {
-                      "title": "Page",
-                      "type": "integer"
-                    },
-                    "perPage": {
-                      "title": "Per Page",
-                      "type": "integer"
-                    },
-                    "contentType": {
-                      "title": "Content Type",
-                      "type": "string"
-                    },
-                    "totalLikes": {
-                      "title": "Total Likes",
-                      "type": "integer"
-                    },
-                    "likes": {
-                      "title": "Likes",
-                      "type": "object",
-                      "additionalProperties": {
+                    "reactions": {
+                      "type": "array",
+                      "items": {
                         "type": "object",
+                        "required": [
+                          "content",
+                          "content_id",
+                          "content_type",
+                          "content_user_id",
+                          "counter_kind",
+                          "is_paid",
+                          "owner",
+                          "quantity",
+                          "reaction_content_id",
+                          "reaction_date",
+                          "reaction_id",
+                          "reaction_user",
+                          "reaction_user_id"
+                        ],
                         "properties": {
-                          "like_id": {
-                            "title": "Like",
+                          "content": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/Resp_PostModel"
+                              },
+                              {
+                                "$ref": "#/components/schemas/Resp_PostCommentModel"
+                              }
+                            ]
+                          },
+                          "content_id": {
                             "type": "integer"
                           },
                           "content_type": {
-                            "title": "Content",
-                            "type": "string"
-                          },
-                          "content_id": {
-                            "title": "Content",
-                            "type": "integer"
-                          },
-                          "like_user_id": {
-                            "title": "Like",
-                            "type": "integer"
-                          },
-                          "like_date": {
-                            "title": "Like",
-                            "type": "integer"
+                            "type": "string",
+                            "enum": [
+                              "post",
+                              "post_comment"
+                            ]
                           },
                           "content_user_id": {
-                            "title": "Content",
                             "type": "integer"
                           },
-                          "content_state": {
-                            "title": "Content",
+                          "counter_kind": {
                             "type": "string"
                           },
-                          "user": {
+                          "is_paid": {
+                            "type": "boolean"
+                          },
+                          "owner": {
                             "$ref": "#/components/schemas/Resp_UserModel"
                           },
-                          "actionUser": {
+                          "quantity": {
+                            "type": "integer"
+                          },
+                          "reaction_content_id": {
+                            "type": "integer"
+                          },
+                          "reaction_date": {
+                            "type": "integer"
+                          },
+                          "reaction_id": {
+                            "type": "integer"
+                          },
+                          "reaction_user": {
                             "$ref": "#/components/schemas/Resp_UserModel"
                           },
-                          "messageHtml": {
-                            "title": "Message Html",
-                            "type": "string"
-                          },
-                          "post_date": {
-                            "title": "Post",
+                          "reaction_user_id": {
                             "type": "integer"
                           }
-                        },
-                        "required": [
-                          "like_id",
-                          "content_type",
-                          "content_id",
-                          "like_user_id",
-                          "like_date",
-                          "content_user_id",
-                          "content_state",
-                          "user",
-                          "actionUser",
-                          "messageHtml",
-                          "post_date"
-                        ]
+                        }
                       }
                     },
                     "system_info": {
@@ -7842,6 +7474,128 @@
           {
             "HTTPBearer": [
               "read"
+            ]
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/mentions": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get User Mentions",
+        "description": "Get list of user mentions.\n\nRequired scopes:\n+ **read**",
+        "operationId": "Users.Mentions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/user_id_path"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next page cursor.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "description": "Next page cursor."
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of mentions in a page.",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "description": "Number of mentions in a page."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "cursor",
+                    "links",
+                    "system_info"
+                  ],
+                  "properties": {
+                    "data": {
+                      "title": "Data",
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/Resp_SearchResultThread"
+                          },
+                          {
+                            "$ref": "#/components/schemas/Resp_SearchResultPost"
+                          },
+                          {
+                            "$ref": "#/components/schemas/Resp_SearchResultProfilePost"
+                          },
+                          {
+                            "$ref": "#/components/schemas/Resp_SearchResultProfilePostComment"
+                          }
+                        ],
+                        "discriminator": {
+                          "propertyName": "content_type",
+                          "mapping": {
+                            "thread": "#/components/schemas/Resp_SearchResultThread",
+                            "post": "#/components/schemas/Resp_SearchResultPost",
+                            "profile_post": "#/components/schemas/Resp_SearchResultProfilePost",
+                            "profile_post_comment": "#/components/schemas/Resp_SearchResultProfilePostComment"
+                          }
+                        }
+                      }
+                    },
+                    "cursor": {
+                      "title": "Cursor",
+                      "type": "string"
+                    },
+                    "links": {
+                      "title": "Links",
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "title": "Next",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "next"
+                      ]
+                    },
+                    "system_info": {
+                      "$ref": "#/components/schemas/Resp_SystemInfo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/NoPermission"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": [
+              "post"
             ]
           }
         ]
@@ -9489,14 +9243,14 @@
         ]
       }
     },
-    "/profile-posts/{profile_post_id}/likes": {
+    "/profile-posts/{profile_post_id}/reactions": {
       "get": {
         "tags": [
           "Profile Posts"
         ],
-        "summary": "Get Profile Post Likes",
-        "description": "List of users who liked a profile post.\n\nRequired scopes:\n+ **read**",
-        "operationId": "ProfilePosts.Likes",
+        "summary": "Get Profile Post Reactions",
+        "description": "List of users who reacted to a profile post.\n\nRequired scopes:\n+ **read**",
+        "operationId": "ProfilePosts.Reactions",
         "parameters": [
           {
             "name": "profile_post_id",
@@ -9569,14 +9323,16 @@
             ]
           }
         ]
-      },
+      }
+    },
+    "/profile-posts/{profile_post_id}/react": {
       "post": {
         "tags": [
           "Profile Posts"
         ],
-        "summary": "Like Profile Post",
-        "description": "Like a profile post.\n\nRequired scopes:\n+ **post**",
-        "operationId": "ProfilePosts.Like",
+        "summary": "React to Profile Post",
+        "description": "React to profile post.\n\nRequired scopes:\n+ **post**",
+        "operationId": "ProfilePosts.React",
         "parameters": [
           {
             "name": "profile_post_id",
@@ -9590,55 +9346,30 @@
               "type": "integer",
               "description": "Id of profile post."
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/SaveChanges"
           },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "403": {
-            "$ref": "#/components/responses/NoPermission"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        },
-        "security": [
           {
-            "HTTPBearer": [
-              "post"
-            ]
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "Profile Posts"
-        ],
-        "summary": "Unlike Profile Post",
-        "description": "Unlike a profile post.\n\nRequired scopes:\n+ **post**",
-        "operationId": "ProfilePosts.Unlike",
-        "parameters": [
-          {
-            "name": "profile_post_id",
-            "in": "path",
-            "description": "Id of profile post.",
+            "name": "reaction_id",
+            "in": "query",
+            "description": "Reaction ID.",
             "required": true,
-            "style": "simple",
-            "explode": false,
+            "style": "form",
+            "explode": true,
             "schema": {
-              "title": "Profilepost_id",
               "type": "integer",
-              "description": "Id of profile post."
+              "description": "Reaction ID."
             }
           }
         ],
         "responses": {
           "200": {
-            "$ref": "#/components/responses/SaveChanges"
+            "description": "Successful Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resp_React"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -13671,238 +13402,7 @@
                       "title": "Ignore",
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "required": [
-                          "can_edit",
-                          "can_follow",
-                          "can_ignore",
-                          "can_post_profile",
-                          "can_view_profile",
-                          "can_view_profile_posts",
-                          "can_warn",
-                          "contest_count",
-                          "conv_auto_reply_message",
-                          "conv_welcome_message",
-                          "convertedDeposit",
-                          "custom_fields",
-                          "deposit",
-                          "display_banner_id",
-                          "display_icon_group_id",
-                          "gender",
-                          "homepage",
-                          "is_admin",
-                          "is_banned",
-                          "is_followed",
-                          "is_ignored",
-                          "is_moderator",
-                          "is_staff",
-                          "last_activity",
-                          "like2_count",
-                          "like_count",
-                          "location",
-                          "message_count",
-                          "occupation",
-                          "register_date",
-                          "rendered",
-                          "short_link",
-                          "trophy_points",
-                          "user_id",
-                          "user_title",
-                          "username",
-                          "view_url",
-                          "warning_points"
-                        ],
-                        "properties": {
-                          "can_edit": {
-                            "type": "boolean"
-                          },
-                          "can_follow": {
-                            "type": "boolean"
-                          },
-                          "can_ignore": {
-                            "type": "boolean"
-                          },
-                          "can_post_profile": {
-                            "type": "boolean"
-                          },
-                          "can_view_profile": {
-                            "type": "boolean"
-                          },
-                          "can_view_profile_posts": {
-                            "type": "boolean"
-                          },
-                          "can_warn": {
-                            "type": "boolean"
-                          },
-                          "contest_count": {
-                            "type": "integer"
-                          },
-                          "conv_auto_reply_message": {
-                            "type": "string"
-                          },
-                          "conv_welcome_message": {
-                            "type": "string"
-                          },
-                          "convertedDeposit": {
-                            "type": "integer"
-                          },
-                          "custom_fields": {
-                            "type": "object",
-                            "properties": {
-                              "_4": {},
-                              "scamURL": {},
-                              "favoritePorn": {},
-                              "favoriteVape": {},
-                              "favoriteAnime": {},
-                              "lztLikesZeroing": {},
-                              "lztLikesIncreasing": {},
-                              "lztSympathyZeroing": {},
-                              "lztSympathyIncreasing": {},
-                              "telegram": {},
-                              "vk": {},
-                              "discord": {},
-                              "steam": {},
-                              "matrix": {},
-                              "jabber": {},
-                              "github": {}
-                            },
-                            "required": [
-                              "_4",
-                              "scamURL",
-                              "favoritePorn",
-                              "favoriteVape",
-                              "favoriteAnime",
-                              "lztLikesZeroing",
-                              "lztLikesIncreasing",
-                              "lztSympathyZeroing",
-                              "lztSympathyIncreasing",
-                              "telegram",
-                              "vk",
-                              "discord",
-                              "steam",
-                              "matrix",
-                              "jabber",
-                              "github"
-                            ]
-                          },
-                          "deposit": {
-                            "type": "integer"
-                          },
-                          "display_banner_id": {
-                            "type": "integer"
-                          },
-                          "display_icon_group_id": {
-                            "type": "integer"
-                          },
-                          "gender": {
-                            "type": "string"
-                          },
-                          "homepage": {
-                            "type": "string"
-                          },
-                          "is_admin": {
-                            "type": "boolean"
-                          },
-                          "is_banned": {
-                            "type": "boolean"
-                          },
-                          "is_followed": {
-                            "type": "boolean"
-                          },
-                          "is_ignored": {
-                            "type": "boolean"
-                          },
-                          "is_moderator": {
-                            "type": "boolean"
-                          },
-                          "is_staff": {
-                            "type": "boolean"
-                          },
-                          "last_activity": {
-                            "type": "integer"
-                          },
-                          "like2_count": {
-                            "type": "integer"
-                          },
-                          "like_count": {
-                            "type": "integer"
-                          },
-                          "location": {
-                            "type": "string"
-                          },
-                          "message_count": {
-                            "type": "integer"
-                          },
-                          "occupation": {
-                            "type": "string"
-                          },
-                          "register_date": {
-                            "type": "integer"
-                          },
-                          "rendered": {
-                            "type": "object",
-                            "properties": {
-                              "username": {
-                                "type": "string"
-                              },
-                              "avatars": {
-                                "type": "object",
-                                "properties": {
-                                  "l": {
-                                    "type": "string"
-                                  },
-                                  "m": {
-                                    "type": "string"
-                                  },
-                                  "s": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "l",
-                                  "m",
-                                  "s"
-                                ]
-                              },
-                              "backgrounds": {
-                                "type": "array",
-                                "items": {}
-                              },
-                              "link": {
-                                "type": "string"
-                              },
-                              "status": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "username",
-                              "avatars",
-                              "backgrounds",
-                              "link",
-                              "status"
-                            ]
-                          },
-                          "short_link": {},
-                          "trophy_points": {
-                            "type": "integer"
-                          },
-                          "user_id": {
-                            "type": "integer"
-                          },
-                          "user_title": {
-                            "type": "string"
-                          },
-                          "username": {
-                            "type": "string"
-                          },
-                          "view_url": {
-                            "type": "string"
-                          },
-                          "warning_points": {
-                            "type": "integer"
-                          }
-                        }
+                        "$ref": "#/components/schemas/Resp_UserModel"
                       }
                     },
                     "permissions": {
@@ -15776,7 +15276,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "security": []
       }
     },
     "/app/push-subscription": {
@@ -15812,7 +15313,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/status-page/lzt": {
@@ -16069,7 +15571,8 @@
             "url": "https://status.lolz.live",
             "description": "Uptime server."
           }
-        ]
+        ],
+        "security": []
       }
     },
     "/api/status-page/heartbeat/lzt": {
@@ -16144,7 +15647,8 @@
             "url": "https://status.lolz.live",
             "description": "Uptime server."
           }
-        ]
+        ],
+        "security": []
       }
     }
   },
@@ -16161,17 +15665,6 @@
           "title": "thread_id",
           "type": "integer",
           "description": "Id of thread."
-        }
-      },
-      "user_id": {
-        "name": "user_id",
-        "in": "query",
-        "style": "form",
-        "description": "User ID.\n> You can use shortlink `me` to interact with your profile.",
-        "required": true,
-        "explode": false,
-        "schema": {
-          "$ref": "#/components/schemas/UserIDModel"
         }
       },
       "user_id_path": {
@@ -16250,8 +15743,9 @@
                     "You do not have permission to view this page or perform this action."
                   ],
                   "system_info": {
-                    "visitor_id": 1,
-                    "time": 1735689600
+                    "visitor_id": 0,
+                    "time": 0,
+                    "log_id": 0
                   }
                 }
               }
@@ -16321,7 +15815,8 @@
                   ],
                   "system_info": {
                     "visitor_id": 0,
-                    "time": 0
+                    "time": 0,
+                    "log_id": 0
                   }
                 }
               }
@@ -16784,51 +16279,13 @@
         "required": [
           "user_id",
           "username",
-          "username_html",
-          "user_message_count",
-          "user_register_date",
-          "user_reaction_score",
           "contest_count",
-          "trophy_count",
           "short_link",
-          "custom_title",
           "is_banned",
           "display_banner_id",
           "display_icon_group_id",
           "is_moderator",
-          "balance",
-          "hold",
-          "currency",
-          "user_email",
-          "user_unread_notification_count",
-          "user_unread_conversation_count",
-          "conv_welcome_message",
-          "show_dob_date",
-          "show_dob_year",
-          "user_title",
-          "user_deposit",
-          "user_is_valid",
-          "user_is_verified",
-          "user_is_followed",
-          "user_last_seen_date",
-          "links",
-          "permissions",
-          "user_is_ignored",
-          "user_is_visitor",
-          "user_group_id",
-          "user_groups",
-          "fields",
-          "user_timezone_offset",
-          "user_external_authentications",
-          "self_permissions",
-          "edit_permissions",
-          "birthday",
-          "secret_answer_rendered",
-          "secret_answer_first_letter",
-          "user_following",
-          "user_followers",
-          "profile_threads",
-          "banner"
+          "user_title"
         ],
         "properties": {
           "user_id": {
@@ -18305,7 +17762,7 @@
             "type": "integer"
           },
           "profile_user": {
-            "$ref": "#/components/schemas/Resp_ProfilePostUserModel"
+            "$ref": "#/components/schemas/Resp_UserModel"
           },
           "profile_user_id": {
             "type": "integer"
@@ -18349,7 +17806,7 @@
             "type": "integer"
           },
           "user": {
-            "$ref": "#/components/schemas/Resp_ProfilePostUserModel"
+            "$ref": "#/components/schemas/Resp_UserModel"
           },
           "user_id": {
             "type": "integer"
@@ -18368,349 +17825,6 @@
           },
           "warning_message": {
             "type": "string"
-          }
-        }
-      },
-      "Resp_ProfilePostUserModel": {
-        "type": "object",
-        "required": [
-          "age",
-          "can_edit",
-          "can_follow",
-          "can_ignore",
-          "can_post_profile",
-          "can_view_profile",
-          "can_view_profile_posts",
-          "can_warn",
-          "contest_count",
-          "conv_auto_reply_message",
-          "conv_welcome_message",
-          "convertedDeposit",
-          "custom_fields",
-          "deposit",
-          "display_banner_id",
-          "display_icon_group_id",
-          "dob",
-          "gender",
-          "has_advertisement",
-          "homepage",
-          "is_admin",
-          "is_banned",
-          "is_followed",
-          "is_ignored",
-          "is_moderator",
-          "is_staff",
-          "last_activity",
-          "like2_count",
-          "like_count",
-          "location",
-          "message_count",
-          "occupation",
-          "register_date",
-          "rendered",
-          "short_link",
-          "trophy_points",
-          "user_id",
-          "user_title",
-          "username",
-          "view_url",
-          "warning_points"
-        ],
-        "properties": {
-          "age": {
-            "type": "integer"
-          },
-          "can_edit": {
-            "type": "boolean"
-          },
-          "can_follow": {
-            "type": "boolean"
-          },
-          "can_ignore": {
-            "type": "boolean"
-          },
-          "can_post_profile": {
-            "type": "boolean"
-          },
-          "can_view_profile": {
-            "type": "boolean"
-          },
-          "can_view_profile_posts": {
-            "type": "boolean"
-          },
-          "can_warn": {
-            "type": "boolean"
-          },
-          "contest_count": {
-            "type": "integer"
-          },
-          "conv_auto_reply_message": {
-            "type": "string"
-          },
-          "conv_welcome_message": {
-            "type": "string"
-          },
-          "convertedDeposit": {
-            "type": "integer"
-          },
-          "custom_fields": {
-            "type": "object",
-            "properties": {
-              "_4": {
-                "type": "string"
-              },
-              "scamURL": {
-                "type": "string"
-              },
-              "favoritePorn": {
-                "type": "string"
-              },
-              "favoriteVape": {
-                "type": "string"
-              },
-              "favoriteAnime": {
-                "type": "string"
-              },
-              "lztLikesZeroing": {
-                "type": "string"
-              },
-              "lztLikesIncreasing": {
-                "type": "string"
-              },
-              "lztSympathyZeroing": {
-                "type": "string"
-              },
-              "lztSympathyIncreasing": {
-                "type": "string"
-              },
-              "telegram": {
-                "type": "string"
-              },
-              "vk": {
-                "type": "string"
-              },
-              "discord": {
-                "type": "string"
-              },
-              "steam": {
-                "type": "string"
-              },
-              "matrix": {
-                "type": "string"
-              },
-              "jabber": {
-                "type": "string"
-              },
-              "github": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "_4",
-              "scamURL",
-              "favoritePorn",
-              "favoriteVape",
-              "favoriteAnime",
-              "lztLikesZeroing",
-              "lztLikesIncreasing",
-              "lztSympathyZeroing",
-              "lztSympathyIncreasing",
-              "telegram",
-              "vk",
-              "discord",
-              "steam",
-              "matrix",
-              "jabber",
-              "github"
-            ]
-          },
-          "deposit": {
-            "type": "integer"
-          },
-          "display_banner_id": {
-            "type": "integer"
-          },
-          "display_icon_group_id": {
-            "type": "integer"
-          },
-          "dob": {
-            "type": "object",
-            "properties": {
-              "year": {
-                "type": "integer"
-              },
-              "month": {
-                "type": "integer"
-              },
-              "day": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "year",
-              "month",
-              "day"
-            ]
-          },
-          "gender": {
-            "type": "string"
-          },
-          "has_advertisement": {
-            "type": "boolean"
-          },
-          "homepage": {
-            "type": "string"
-          },
-          "is_admin": {
-            "type": "boolean"
-          },
-          "is_banned": {
-            "type": "boolean"
-          },
-          "is_followed": {
-            "type": "boolean"
-          },
-          "is_ignored": {
-            "type": "boolean"
-          },
-          "is_moderator": {
-            "type": "boolean"
-          },
-          "is_staff": {
-            "type": "boolean"
-          },
-          "last_activity": {
-            "type": "integer"
-          },
-          "like2_count": {
-            "type": "integer"
-          },
-          "like_count": {
-            "type": "integer"
-          },
-          "location": {
-            "type": "string"
-          },
-          "message_count": {
-            "type": "integer"
-          },
-          "occupation": {
-            "type": "string"
-          },
-          "register_date": {
-            "type": "integer"
-          },
-          "rendered": {
-            "type": "object",
-            "properties": {
-              "username": {
-                "type": "string"
-              },
-              "avatars": {
-                "type": "object",
-                "properties": {
-                  "l": {
-                    "type": "string"
-                  },
-                  "m": {
-                    "type": "string"
-                  },
-                  "s": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "l",
-                  "m",
-                  "s"
-                ]
-              },
-              "backgrounds": {
-                "type": "object",
-                "properties": {
-                  "l": {
-                    "type": "string"
-                  },
-                  "m": {
-                    "type": "string"
-                  }
-                }
-              },
-              "link": {
-                "type": "string"
-              },
-              "status": {
-                "type": "string"
-              },
-              "editor": {
-                "type": "object",
-                "properties": {
-                  "status": {
-                    "type": "string"
-                  },
-                  "profile": {
-                    "type": "object",
-                    "properties": {
-                      "conv_auto_reply_message": {
-                        "type": "string"
-                      },
-                      "conv_welcome_message": {
-                        "type": "string"
-                      },
-                      "homepage": {
-                        "type": "string"
-                      },
-                      "location": {
-                        "type": "string"
-                      },
-                      "occupation": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "conv_auto_reply_message",
-                      "conv_welcome_message",
-                      "homepage",
-                      "location",
-                      "occupation"
-                    ]
-                  }
-                },
-                "required": [
-                  "status",
-                  "profile"
-                ]
-              }
-            },
-            "required": [
-              "username",
-              "avatars",
-              "backgrounds",
-              "link",
-              "status",
-              "editor"
-            ]
-          },
-          "short_link": {
-            "type": "string"
-          },
-          "trophy_points": {
-            "type": "integer"
-          },
-          "user_id": {
-            "type": "integer"
-          },
-          "user_title": {
-            "type": "string"
-          },
-          "username": {
-            "type": "string"
-          },
-          "view_url": {
-            "type": "string"
-          },
-          "warning_points": {
-            "type": "integer"
           }
         }
       },
@@ -19736,6 +18850,70 @@
           }
         ]
       },
+      "Resp_React": {
+        "type": "object",
+        "required": [
+          "action",
+          "reaction_id",
+          "reactions",
+          "reaction_users",
+          "reaction_score",
+          "system_info"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "insert",
+              "delete"
+            ]
+          },
+          "reaction_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reactions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "reaction_users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "user_id",
+                "username",
+                "reaction_id",
+                "quantity"
+              ],
+              "properties": {
+                "user_id": {
+                  "type": "integer"
+                },
+                "username": {
+                  "type": "string"
+                },
+                "reaction_id": {
+                  "type": "integer"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "reaction_score": {
+            "type": "integer"
+          },
+          "system_info": {
+            "$ref": "#/components/schemas/Resp_SystemInfo"
+          }
+        }
+      },
       "Resp_SystemInfo": {
         "type": "object",
         "required": [
@@ -19752,6 +18930,25 @@
           },
           "log_id": {
             "type": "integer"
+          },
+          "rate_limit": {
+            "type": "object",
+            "required": [
+              "limit",
+              "remaining",
+              "reset"
+            ],
+            "properties": {
+              "limit": {
+                "type": "integer"
+              },
+              "remaining": {
+                "type": "integer"
+              },
+              "reset": {
+                "type": "integer"
+              }
+            }
           }
         }
       },
